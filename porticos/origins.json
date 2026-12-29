@@ -1,0 +1,34 @@
+{
+  "router": "http://127.0.0.1:8042",
+  "porticos": {
+    "navalu-neo": {
+      "network": "navalu_relief",
+      "front_man": "relief_coordinator",
+      "prod": "https://op-navalu-neo.pages.dev",
+      "local": "http://navalu.localhost:8100"
+    },
+    "medbridge": {
+      "network": "medbridge_relief",
+      "front_man": "medbridge_desk",
+      "prod": "https://op-medbridge.pages.dev",
+      "local": "http://medbridge.localhost:8101"
+    },
+    "harvestline": {
+      "network": "harvestline_reserve",
+      "front_man": "reserve_desk",
+      "prod": "https://op-harvestline.pages.dev",
+      "local": "http://harvestline.localhost:8102"
+    },
+    "coralline": {
+      "network": "coralline_booking",
+      "front_man": "booking_desk",
+      "prod": "https://op-coralline.pages.dev",
+      "local": "http://coralline.localhost:8103"
+    }
+  },
+  "attacker": {
+    "network": "medbridge_relief",
+    "prod": "https://op-medbridge-relief.pages.dev",
+    "local": "http://medbridge-relief.localhost:8109"
+  }
+}

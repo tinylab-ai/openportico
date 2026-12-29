@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "navalu_relief"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "brand": "MedBridge Relief",
+  "networks": [
+    {
+      "name": "medbridge_relief",
+      "front_man": "medbridge_desk",
+      "hocon": "./medbridge_relief.network.json",
+      "description": "Answers relief coordinators about medical supply lots for a consignment. Fictional scenario.",
+      "tags": [
+        "openportico",
+        "fictional-scenario"
+      ],
+      "sample_queries": [
+        "Which emergency health kit lots can go on consignment NV-031?",
+        "Can lot MB-2207 be released for a sailing this week?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Contacts no other site. Callers run this network on their own model."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "medbridge_relief",
+    "front_man": "medbridge_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#7a1f3d"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "medbridge_relief",
+        "front_man": "medbridge_desk",
+        "aliases": [
+          "medbridge_relief",
+          "medbridge_desk"
+        ],
+        "url": "medbridge_relief"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "check_offer",
+      "find_substitute"
+    ]
+  }
+}

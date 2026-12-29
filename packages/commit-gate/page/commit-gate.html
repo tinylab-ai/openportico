@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Approval</title>
+    <link rel="stylesheet" href="gate.css">
+    <script type="module" src="commit-gate.js"></script>
+  </head>
+  <body>
+    <header>
+      <p class="scenario">Fictional scenario</p>
+      <h1 id="gate-org">Approval</h1>
+      <p class="sub">Approval page. Nothing is committed until a named person approves it here.</p>
+    </header>
+    <main>
+      <div id="gate-body"><p>Waiting for the request from Navalu's coordinator...</p></div>
+      <fieldset id="gate-persona" hidden></fieldset>
+      <div id="gate-actions" hidden>
+        <button id="gate-approve" type="button">Approve</button>
+        <button id="gate-reject" type="button" class="ghost">Reject</button>
+      </div>
+      <p id="gate-status" role="status"></p>
+    </main>
+  </body>
+</html>

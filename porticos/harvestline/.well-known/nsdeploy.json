@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "harvestline_reserve",
+      "front_man": "reserve_desk",
+      "aliases": [
+        "harvestline_reserve",
+        "reserve_desk"
+      ],
+      "url": "harvestline_reserve"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

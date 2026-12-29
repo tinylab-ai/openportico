@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Record verifier</title>
+    <link rel="stylesheet" href="bridge/gate.css">
+    <script type="module" src="verify.js"></script>
+  </head>
+  <body>
+    <header>
+      <p class="scenario">Fictional scenario</p>
+      <h1>Governance record verifier</h1>
+      <p class="sub">Checks a record offline: Navalu's signed registry, each organisation's signed manifest and every passkey approval. Nothing is sent anywhere.</p>
+    </header>
+    <main>
+      <label for="file">Record file</label>
+      <input id="file" type="file" accept="application/json,.json">
+      <label for="fp">Navalu key fingerprint you trust (SHA-256)</label>
+      <input id="fp" spellcheck="false">
+      <div class="actions">
+        <button id="tamper" type="button" class="ghost" disabled>Try a tampered copy</button>
+      </div>
+      <p id="gate-status" role="status"></p>
+      <ul id="checks"></ul>
+    </main>
+  </body>
+</html>

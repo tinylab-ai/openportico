@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "networks": {
+    "navalu_relief": {
+      "medbridge": "https://op-medbridge.pages.dev/medbridge_relief",
+      "harvestline": "https://op-harvestline.pages.dev/harvestline_reserve",
+      "coralline": "https://op-coralline.pages.dev/coralline_booking"
+    }
+  }
+}

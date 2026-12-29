@@ -1,0 +1,82 @@
+{
+  "brand": "Navalu NEO Relief Coordination",
+  "networks": [
+    {
+      "name": "navalu_relief",
+      "front_man": "relief_coordinator",
+      "hocon": "./navalu_relief.network.json",
+      "description": "Coordinates relief for consignment NV-031 to the Navalu northern atolls with verified partner agencies. Fictional scenario.",
+      "tags": [
+        "openportico",
+        "fictional-scenario"
+      ],
+      "sample_queries": [
+        "Plan consignment NV-031 for the MV Tiare: medicines, water and food for the northern atolls.",
+        "Ask MedBridge which emergency health kit lots can go on this sailing.",
+        "Ask HarvestLine what food can be ready for loading, and how much must wait for the next sailing.",
+        "Ask Coral Line how much space is left on the MV Tiare."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://op-navalu-neo.pages.dev/api/v1",
+    "mock": true,
+    "byok_router": "https://api.otari.ai/api/v1",
+    "note": "No key: a guided replay answers from a fixed script (no AI model). With a key, the agents run on the visitor's chosen router: hosted Otari by default, or any OpenAI-compatible endpoint. Navalu's duty controller uses Navalu's own Otari gateway."
+  },
+  "allowed_peers": [
+    "https://op-medbridge.pages.dev",
+    "https://op-harvestline.pages.dev",
+    "https://op-coralline.pages.dev"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Contacts only the partner agencies in links.json and allowed_peers, after the duty controller agrees."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "navalu_relief",
+    "front_man": "relief_coordinator",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0b5d7a"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "navalu_relief",
+        "front_man": "relief_coordinator",
+        "aliases": [
+          "navalu_relief",
+          "relief_coordinator"
+        ],
+        "url": "navalu_relief"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "validate_plan",
+      "show_plan"
+    ]
+  }
+}

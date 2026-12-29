@@ -1,0 +1,5 @@
+{
+  "name": "@openportico/planner-schema",
+  "private": true,
+  "type": "module"
+}

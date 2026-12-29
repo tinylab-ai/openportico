@@ -1,0 +1,52 @@
+# Navalu NEO inference: Mozilla Otari in front of a local llamafile.
+# Start: docker compose -f infra/otari/docker-compose.yml up -d
+# The browser reaches Otari at http://127.0.0.1:8042/api/v1. llamafile is not
+# published on the host: only Otari can reach it (CLAUDE.md §2).
+name: openportico-inference
+
+services:
+  llamafile:
+    # See llamafile/Dockerfile for why it needs trixie and a C compiler.
+    build: ./llamafile
+    image: openportico/llamafile-runtime:trixie
+    working_dir: /models
+    volumes:
+      # The model and Mozilla's ggml-cuda.so (llamafile 0.10 does not bundle its CUDA
+      # backend; it loads it from the model's folder). Both from
+      # huggingface.co/mozilla-ai/llamafile_0.10, checked by sha256 in README.md.
+      - ./models:/models:ro
+    # A llamafile is an APE binary; sh runs it on any Linux base image.
+    entrypoint: ["sh", "-c"]
+    command:
+      - >-
+        exec sh ./${LLAMAFILE:-gpt-oss-20b-mxfp4.llamafile}
+        --server --host 0.0.0.0 --port 8080
+        --gpu nvidia -ngl 999 --jinja
+        -c ${LLAMAFILE_CTX:-65536} -np ${LLAMAFILE_SLOTS:-4}
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    restart: unless-stopped
+
+  otari:
+    image: mzdotai/otari:0.76.0
+    command: ["otari", "serve", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      OTARI_CONFIG_PATH: /config/config.yml
+    env_file:
+      - ./key.env
+    volumes:
+      - ./config.yml:/config/config.yml:ro
+      - otari-data:/data
+    ports:
+      - "127.0.0.1:8042:8000"
+    depends_on:
+      - llamafile
+    restart: unless-stopped
+
+volumes:
+  otari-data:

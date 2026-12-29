@@ -1,0 +1,17 @@
+{
+  "commit_policy": {
+    "owner": "Mele, duty controller",
+    "risk_tier": "High",
+    "approvals_required": 1,
+    "demo_approvals": true
+  },
+  "approvers": [
+    {
+      "role": "Duty controller",
+      "label": "Mele",
+      "credential_id": "jMcaUxKXv6sCWf5PQRUZ9Q",
+      "public_key_spki": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEaxnOCnDBvZPZvJpRNm4N-X71JzmWqeS7D1XNmdAUSfkwrW4urFmrCtdzQnB2QaJNZ8TBkGnv-TzHJdlmslVP_Q",
+      "alg": -7
+    }
+  ]
+}

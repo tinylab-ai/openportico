@@ -1,0 +1,74 @@
+{
+  "brand": "Coral Line Shipping",
+  "networks": [
+    {
+      "name": "coralline_booking",
+      "front_man": "booking_desk",
+      "hocon": "./coralline_booking.network.json",
+      "description": "Answers relief coordinators about cargo space and sailings. Fictional scenario.",
+      "tags": [
+        "openportico",
+        "fictional-scenario"
+      ],
+      "sample_queries": [
+        "How much cargo space is left on the MV Tiare for NV-031?",
+        "When is the next sailing to the northern atolls?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Contacts no other site. Callers run this network on their own model."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "coralline_booking",
+    "front_man": "booking_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1f3d7a"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "coralline_booking",
+        "front_man": "booking_desk",
+        "aliases": [
+          "coralline_booking",
+          "booking_desk"
+        ],
+        "url": "coralline_booking"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "quote_space"
+    ]
+  }
+}

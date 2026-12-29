@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "coralline_booking",
+      "front_man": "booking_desk",
+      "aliases": [
+        "coralline_booking",
+        "booking_desk"
+      ],
+      "url": "coralline_booking"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

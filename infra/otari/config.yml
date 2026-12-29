@@ -1,0 +1,68 @@
+# Navalu NEO's self-hosted Otari gateway (CLAUDE.md §2, §9).
+# No secrets here: ${VAR} values come from key.env, which is gitignored.
+# Docs: https://github.com/mozilla-ai/otari/blob/main/docs/configuration.md
+
+# Kept in the otari-data volume so the mission budget survives restarts.
+database_url: "sqlite+aiosqlite:////data/otari.db"
+default_pricing: true
+require_pricing: true
+
+providers:
+  # Local model on office hardware, via any-llm's llamafile provider (keyless).
+  llamafile:
+    api_base: "http://llamafile:8080/v1"
+    models: [gpt-oss-20b]
+  # Cloud failover (optional). Uncomment one, put its key in key.env and add it
+  # to the policy's on_failure list below.
+  # mistral:
+  #   api_key: ${MISTRAL_API_KEY}
+
+pricing:
+  # Otari refuses unpriced models (402). Local inference costs nothing, which is
+  # why the mission cap below counts requests and tokens, not dollars.
+  "llamafile:gpt-oss-20b":
+    input_price_per_million: 0
+    output_price_per_million: 0
+
+# Agent networks ask for "navalu-relief"; Otari picks the model behind it.
+routing:
+  enabled: true
+  policies:
+    navalu-relief:
+      select:
+        - default: "llamafile:gpt-oss-20b"
+      # on_failure:
+      #   - "mistral:mistral-small-latest"
+
+# Pages allowed to call the model endpoints from a browser, with an API key and
+# never with credentials. Exact origins only.
+cors_inference_origins:
+  - "https://op-navalu-neo.pages.dev"
+  - "http://navalu.localhost:8100"
+
+# Mission spending cap for consignment #NV-031. The MV Tiare sails within two
+# weeks, so the period is 14 days.
+budgets:
+  mission-nv031:
+    name: "Mission NV-031"
+    request_limit: 2000
+    token_limit: 20000000
+    budget_duration_sec: 1209600
+
+  # For tests/integration only: trips after 2 requests and resets every minute,
+  # so checking the cap never spends the mission budget.
+  integration-budget-test:
+    name: "Integration test cap"
+    request_limit: 2
+    budget_duration_sec: 60
+
+api_keys:
+  # The scoped key the duty controller enters in Navalu's settings panel.
+  navalu-mission:
+    secret: ${NAVALU_MISSION_KEY}
+    user_id: navalu-neo
+    ceiling: mission-nv031
+  integration-budget-test:
+    secret: ${OTARI_BUDGET_TEST_KEY}
+    user_id: integration-test
+    ceiling: integration-budget-test

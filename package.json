@@ -1,0 +1,29 @@
+{
+  "name": "openportico",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "test": "node --test \"tests/unit/**/*.test.ts\" \"tests/conformance/**/*.test.ts\" \"tests/security/**/*.test.ts\"",
+    "test:integration": "node --test \"tests/integration/**/*.test.ts\"",
+    "test:e2e": "playwright test",
+    "typecheck": "tsc --noEmit",
+    "build:networks": "node scripts/build-porticos.ts",
+    "check:networks": "node scripts/build-porticos.ts --check",
+    "assemble": "node scripts/assemble.ts",
+    "serve:local": "node scripts/assemble.ts local && node scripts/serve-local.ts",
+    "deploy": "node scripts/deploy.ts",
+    "test:e2e:live": "OP_ENV=prod playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.0"
+  }
+}

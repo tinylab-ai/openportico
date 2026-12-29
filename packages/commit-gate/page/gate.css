@@ -1,0 +1,32 @@
+/* Approval and enrolment pages: mobile-first, large type (CLAUDE.md §3.5). */
+:root { --ink: #14202b; --muted: #4a5a68; --line: #d7dee4; --bg: #f7f9fa; --card: #ffffff; --accent: #0b5d7a; --ok: #1d6b3a; --bad: #b3261e; --warn-bg: #fff4d6; --warn-ink: #5c4200; }
+@media (prefers-color-scheme: dark) { :root { --ink: #e8eef2; --muted: #a9b6c1; --line: #33414d; --bg: #0f171e; --card: #16212b; --accent: #5fb3d3; --ok: #7fd49a; --bad: #ff8a80; --warn-bg: #3a2e0a; --warn-ink: #ffe3a1; } }
+* { box-sizing: border-box; }
+/* The hidden attribute always wins, even over a display rule below (refused requests hide their buttons). */
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 19px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header, main { max-width: 640px; margin: 0 auto; padding: 16px; }
+header { border-bottom: 4px solid var(--accent); }
+h1 { margin: 4px 0; font-size: 1.5rem; }
+.sub { margin: 0; color: var(--muted); }
+.scenario { display: inline-block; margin: 0; padding: 2px 8px; border-radius: 4px; background: var(--warn-bg); color: var(--warn-ink); font-weight: 600; font-size: 0.85rem; }
+.gate-fields { display: grid; grid-template-columns: minmax(8rem, max-content) 1fr; gap: 10px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px; }
+.gate-fields dt { font-weight: 700; }
+.gate-fields dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 480px) { .gate-fields { grid-template-columns: 1fr; } .gate-fields dt { margin-top: 6px; } }
+details { margin: 12px 0; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.8rem; background: var(--card); border: 1px solid var(--line); padding: 10px; border-radius: 6px; }
+#gate-actions, .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+button { min-height: 52px; padding: 0 20px; font: inherit; font-weight: 700; border-radius: 8px; border: 2px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+button.ghost { background: transparent; color: var(--accent); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+#gate-status { font-weight: 600; min-height: 1.5em; }
+#gate-status[data-kind="ok"] { color: var(--ok); }
+#gate-status[data-kind="error"] { color: var(--bad); }
+label { display: block; font-weight: 600; margin-top: 12px; }
+input, select { width: 100%; min-height: 48px; font: inherit; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--ink); }
+fieldset#gate-persona { margin: 16px 0 0; border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; background: var(--card); }
+fieldset#gate-persona legend { font-weight: 700; padding: 0 4px; }
+.gate-persona-option { display: block; font-weight: 400; margin: 8px 0; }
+.gate-persona-option input { width: auto; min-height: 0; margin-right: 6px; }
+.gate-persona-note { color: var(--muted); font-size: 0.9rem; }

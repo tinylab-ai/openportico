@@ -1,0 +1,39 @@
+# CI gates (CLAUDE.md §6). Blocks merge on: vendored runtime integrity, network
+# freshness, typecheck, unit + conformance + security tests, and the headless e2e.
+# The Otari integration test needs the GPU stack, so it runs by hand only.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - name: Networks match their HOCON, with only accepted build warnings
+        run: npm run check:networks
+      - run: npm run typecheck
+      - name: Unit, conformance and security tests
+        run: npm test
+      - name: E2E (headless Chrome, scripted model)
+        run: npx playwright test
+        env:
+          CI: "true"
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-traces
+          path: test-results/
+          retention-days: 7

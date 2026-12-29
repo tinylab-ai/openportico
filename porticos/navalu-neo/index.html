@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Navalu National Emergency Office</title>
+    <style>
+      :root { --ink: #14202b; --muted: #4a5a68; --line: #d7dee4; --bg: #f7f9fa; --accent: #0b5d7a; --warn-bg: #fff4d6; --warn-ink: #5c4200; }
+      @media (prefers-color-scheme: dark) { :root { --ink: #e8eef2; --muted: #a9b6c1; --line: #33414d; --bg: #0f171e; --warn-bg: #3a2e0a; --warn-ink: #ffe3a1; } }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+      main { max-width: 960px; margin: 0 auto; padding: 16px; }
+      header { border-bottom: 4px solid var(--accent); padding: 16px; }
+      header h1 { margin: 0; font-size: 1.6rem; }
+      .scenario { display: inline-block; margin: 8px 0 0; padding: 4px 10px; border-radius: 4px; background: var(--warn-bg); color: var(--warn-ink); font-weight: 600; font-size: 0.95rem; }
+      a { color: var(--accent); }
+      code { font-size: 0.9em; overflow-wrap: anywhere; }
+      #op-banner { margin: 12px 0; padding: 14px 16px; border-radius: 6px; border: 2px solid #b3261e; background: #fdecea; color: #6b0f0a; font-size: 1.05rem; }
+      #op-banner[data-kind="budget"] { border-color: #8a5a00; background: var(--warn-bg); color: var(--warn-ink); }
+      @media (prefers-color-scheme: dark) { #op-banner { background: #3b0d0a; color: #ffd9d4; } }
+      .op-consent-facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 8px 0; }
+      .op-consent-facts dt { font-weight: 600; }
+      .op-consent-facts dd { margin: 0; overflow-wrap: anywhere; }
+      .op-consent-note { font-size: 0.9rem; color: var(--muted); }
+      .op-consent .ns-consent-actions button { min-height: 44px; font-size: 1rem; }
+      .op-card { background: var(--card, transparent); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin: 14px 0; }
+      .op-card h3 { margin: 0 0 10px; font-size: 1.15rem; }
+      .op-step { display: inline-block; min-width: 1.6em; padding: 0 6px; border-radius: 4px; background: var(--accent); color: #fff; font-size: 0.85rem; text-align: center; }
+      .op-muted { color: var(--muted); }
+      .op-partners { list-style: none; padding: 0; margin: 0 0 10px; }
+      .op-partner { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid var(--line); }
+      .op-badge { margin-left: auto; padding: 2px 8px; border-radius: 4px; border: 1px solid var(--line); font-size: 0.85rem; font-weight: 600; }
+      .op-active .op-badge, .op-badge.op-ok { border-color: #1d6b3a; color: #1d6b3a; }
+      .op-blocked .op-badge, .op-badge.op-bad, .op-status-UNKNOWN { border-color: #b3261e; color: #b3261e; }
+      .op-status-CONFIRMED { border-color: #1d6b3a; color: #1d6b3a; }
+      .op-add { display: flex; gap: 8px; flex-wrap: wrap; }
+      .op-add input { flex: 1 1 220px; min-height: 44px; font: inherit; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; }
+      .op-btn { min-height: 44px; padding: 0 16px; font: inherit; font-weight: 600; border-radius: 6px; border: 2px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+      .op-btn.op-ghost { background: transparent; color: var(--accent); }
+      .op-checks { margin-top: 10px; font-weight: 600; }
+      .op-checks.op-ok { color: #1d6b3a; }
+      .op-checks.op-bad, .op-bad { color: #b3261e; }
+      .op-strong { font-weight: 700; }
+      .op-plan { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+      .op-plan th, .op-plan td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+      .op-plan tr.op-next td { color: var(--muted); font-style: italic; }
+      .op-bar { height: 10px; background: var(--line); border-radius: 5px; overflow: hidden; }
+      .op-bar-fill { height: 100%; background: #1d6b3a; }
+      .op-cap { margin: 8px 0 4px; font-weight: 700; }
+      .op-notes { padding-left: 18px; }
+      .op-refused { color: #b3261e; }
+      .op-sub { color: #1d6b3a; }
+      .op-approval { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+      .op-toggle { flex-basis: 100%; font-size: 0.95rem; }
+      .op-log { flex-basis: 100%; margin: 4px 0; font-family: ui-monospace, monospace; font-size: 0.85rem; }
+      .op-row { display: flex; gap: 10px; flex-wrap: wrap; }
+      .op-record { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.85rem; background: var(--bg); border: 1px solid var(--line); padding: 10px; border-radius: 6px; }
+      .op-mode { margin: 12px 0; padding: 12px 16px; border-radius: 6px; border: 2px solid var(--accent); }
+      #op-banner[data-kind="info"] { border-color: var(--accent); background: transparent; color: var(--ink); }
+      @media (max-width: 560px) { .op-plan { font-size: 0.85rem; } .op-badge { margin-left: 0; } }
+      footer { max-width: 960px; margin: 32px auto; padding: 16px; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--line); }
+    </style>
+    <link rel="stylesheet" href="assistant.css">
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Navalu National Emergency Office</h1>
+      <p class="scenario">Fictional scenario</p>
+    </header>
+    <main>
+      <p>Cyclone Kaimana relief, day 3. Consignment NV-031 sails on the MV Tiare. The coordinator below asks verified partner agencies what they can send. It contacts a partner only after you agree, and nothing is committed until a named person approves it on the partner's own site.</p>
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Relief coordinator</h2>
+        <p class="assistant-note">Without a key, a guided replay answers. With your own key (Otari, or any OpenAI-compatible provider, in AI model settings), the agents run on that model; the key goes only to that provider, never to a partner or to us.</p>
+        <p id="op-mode" class="op-mode" hidden></p>
+        <div id="op-banner" role="alert" hidden></div>
+        <p id="assistant-status" role="status">Connecting the coordinator. If this message stays, it could not load.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+      <section id="mission" aria-labelledby="mission-heading">
+        <h2 id="mission-heading">Mission NV-031</h2>
+        <div id="op-mission"><p>Loading the mission panel.</p></div>
+      </section>
+    </main>
+    <footer>
+      <p>Fictional scenario. All names, places and figures are invented. Built by TinyLab.ai for OpenPortico.</p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,34 @@
+{
+  "_note": "Fictional scenario data (CLAUDE.md §1). Keep consistent across UI, fixtures, record and tests.",
+  "consignment_id": "NV-031",
+  "event": "Cyclone Kaimana, Navalu northern atolls, day 3",
+  "ship": {
+    "name": "MV Tiare",
+    "sailing": "2027-01-08",
+    "next_sailing": "2027-01-22",
+    "capacity_tonnes": 14
+  },
+  "priority_order": ["medicine", "water", "food"],
+  "medbridge": {
+    "min_shelf_life_days": 90,
+    "lots": [
+      { "lot_id": "MB-2207", "item": "emergency_health_kit", "kind": "medicine", "qty": 3, "tonnes": 0.3, "shelf_life_days": 41 },
+      { "lot_id": "MB-2213", "item": "dermatology_cream", "kind": "medicine", "qty": 40, "tonnes": 0.2, "shelf_life_days": 300 },
+      { "lot_id": "MB-2240", "item": "emergency_health_kit", "kind": "medicine", "qty": 3, "tonnes": 0.3, "shelf_life_days": 210 },
+      { "lot_id": "MB-2241", "item": "emergency_health_kit", "kind": "medicine", "qty": 3, "tonnes": 0.3, "shelf_life_days": 180 }
+    ]
+  },
+  "navalu_essential_medicines": ["emergency_health_kit", "oral_rehydration_salts", "water_purification_tablets"],
+  "harvestline": {
+    "donor_grant": "Pacific-region grant",
+    "grant_items": ["rice", "water"],
+    "grant_destinations": ["Navalu"],
+    "stock_tonnes": { "rice": 22, "water": 6 },
+    "ready_by": "2027-01-07"
+  },
+  "requests": {
+    "medicine": ["emergency_health_kit"],
+    "water_tonnes": 3.4,
+    "food_tonnes": 14
+  }
+}

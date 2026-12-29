@@ -1,0 +1,17 @@
+OpenPortico
+Copyright 2026 TinyLab.ai
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It includes software developed by Cognizant AI Lab:
+  packages/runtime/vendor/agentify-website/
+  from github.com/cognizant-ai-labs/agentic-web (skills/agentify-website),
+  itself an edited copy of github.com/cognizant-ai-lab/nsdeploy.
+  Licensed under the Apache License, Version 2.0.
+  The vendored copy is unmodified; the copy each portico publishes is patched
+  at build time to remove emoji. Every change is listed in packages/runtime/VENDOR.md.
+
+The optional model gateway in infra/otari/ runs Mozilla's Otari and llamafile
+as separate Docker images. They are not included in this repository.
+
+Every organisation, person, place and figure in the demo scenario is fictional.

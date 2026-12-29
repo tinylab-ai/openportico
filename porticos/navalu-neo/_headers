@@ -1,0 +1,42 @@
+# Cloudflare Pages headers. CORS is opened only on the public agent artifacts
+# (CLAUDE.md §2); everything else keeps the browser's same-origin default.
+# Cloudflare Pages adds Access-Control-Allow-Origin: * everywhere by default; the
+# "!" line detaches it, and the blocks below add it back on the public artifacts.
+# connect-src allows any https host because visitors may bring any OpenAI-compatible
+# router (spec §4); the origin gate in site.js still refuses every non-partner origin
+# other than the router in use, and frame-src keeps the partner bridges exact.
+/*
+  ! Access-Control-Allow-Origin
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https: http://127.0.0.1:8042 https://op-medbridge.pages.dev https://op-harvestline.pages.dev https://op-coralline.pages.dev; worker-src 'self'; frame-src https://op-medbridge.pages.dev https://op-harvestline.pages.dev https://op-coralline.pages.dev; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'; require-trusted-types-for 'script'; trusted-types agentify-website
+
+/agent-manifest.json
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+  Cache-Control: no-cache
+
+/navalu_relief.network.json
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+  Cache-Control: no-cache
+
+/links.json
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+  Cache-Control: no-cache
+
+/agent-manifest.sig
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+  Cache-Control: no-cache
+
+/registry.json
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+  Cache-Control: no-cache
+
+/registry.sig
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+  Cache-Control: no-cache

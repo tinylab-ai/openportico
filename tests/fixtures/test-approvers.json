@@ -1,0 +1,51 @@
+{
+  "_note": "TEST ONLY. Keys for Chrome's virtual authenticator in tests/e2e; loaded into local builds via OP_TEST_APPROVERS, never into production.",
+  "navalu-neo": [
+    {
+      "role": "Duty controller",
+      "label": "Mele",
+      "credential_id": "RpLjvhVd8gWVOjOTToJkUg",
+      "public_key_spki": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEvKSp5xE1QLUbEOLCOjHpmHchc9TUsKtLvLn7QFiLRr1u3ROEEe7IUucdzZfwdC5JHOQM_Nabbn1F92u8QHlEGA",
+      "alg": -7,
+      "test_private_key_pkcs8": "MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgR14Ueetu2KB9TEKFC7P6V6NpIDhL4sSoB80vncmftUOhRANCAAS8pKnnETVAtRsQ4sI6MemYdyFz1NSwq0u8uftAWItGvW7dE4QR7shS5x3Nl_B0Lkkc5Az81ptufUX3a7xAeUQY"
+    }
+  ],
+  "medbridge": [
+    {
+      "role": "Senior pharmacist",
+      "label": "Test pharmacist A",
+      "credential_id": "AXOOb6scTrC9xqbytyDzRg",
+      "public_key_spki": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEBWfu4-IfqHQbPrim0IOYAeCVIxkYOFAiOxgz9tmxYg_8YMWMQ3vSG3YgxL3ae2FD9ROBpb-KB8rQhWxK_cFnPQ",
+      "alg": -7,
+      "test_private_key_pkcs8": "MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgydTjnLmasLf6aWzb6bS4G8GbN-3jKnCbLfuueGdKOzuhRANCAAQFZ-7j4h-odBs-uKbQg5gB4JUjGRg4UCI7GDP22bFiD_xgxYxDe9IbdiDEvdp7YUP1E4Glv4oHytCFbEr9wWc9"
+    },
+    {
+      "role": "Second pharmacist",
+      "label": "Test pharmacist B",
+      "credential_id": "rEHW1C5kUOi9Jpyk7FD43A",
+      "public_key_spki": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEr3SeYT4ZRH4EG_Ts9fGO3QmOyhpzIrcx8HAHv6UNkL5kafIJlHe1VTUfx0nEIsuMDXM3zRDvl60TA5oQt1BQGg",
+      "alg": -7,
+      "test_private_key_pkcs8": "MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgkLWeZRGk7JIMXauR2beEH6PEZww_MqmVJRYkQthipbShRANCAASvdJ5hPhlEfgQb9Oz18Y7dCY7KGnMitzHwcAe_pQ2QvmRp8gmUd7VVNR_HScQiy4wNczfNEO-XrRMDmhC3UFAa"
+    }
+  ],
+  "harvestline": [
+    {
+      "role": "Warehouse manager",
+      "label": "Test warehouse manager",
+      "credential_id": "4XjsXs0Y3gMEMURD5WYlVQ",
+      "public_key_spki": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE3uDD28eDiLY7Y1XqhYmF1fW44yff7etb9q_9Y566Y-ryQpG5Suoy4lD27tazNqoHYxgr3HpOE1AU0RJ4W5BMrg",
+      "alg": -7,
+      "test_private_key_pkcs8": "MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgAEh-61yfysNIfP-j_QLsoanytlrXOyiLLAroFkwOvgqhRANCAATe4MPbx4OItjtjVeqFiYXV9bjjJ9_t61v2r_1jnrpj6vJCkblK6jLiUPbu1rM2qgdjGCvcek4TUBTREnhbkEyu"
+    }
+  ],
+  "coralline": [
+    {
+      "role": "Ship's master",
+      "label": "Test master",
+      "credential_id": "VFbB75VHAiHq1TV3d-IZMw",
+      "public_key_spki": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEfr2EIMcODcY2CvpHU_Xz_L_Ys-TafKdCRbLOFEN0f1tDTaM6TiCvFgEQb8uyHjbFGLMKbyo_634Uov97i94OVA",
+      "alg": -7,
+      "test_private_key_pkcs8": "MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgO3t4ex9o28wjEYP6siZdGtSrgqHvKFd7ReIyU9UtRtOhRANCAAR-vYQgxw4NxjYK-kdT9fP8v9iz5Np8p0JFss4UQ3R_W0NNozpOIK8WARBvy7IeNsUYswpvKj_rfhSi_3uL3g5U"
+    }
+  ]
+}

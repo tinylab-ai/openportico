@@ -1,0 +1,74 @@
+{
+  "brand": "HarvestLine Food Reserve",
+  "networks": [
+    {
+      "name": "harvestline_reserve",
+      "front_man": "reserve_desk",
+      "hocon": "./harvestline_reserve.network.json",
+      "description": "Answers relief coordinators about food that can be released for a consignment. Fictional scenario.",
+      "tags": [
+        "openportico",
+        "fictional-scenario"
+      ],
+      "sample_queries": [
+        "How many tonnes of food can be ready for loading on the MV Tiare for NV-031?",
+        "What could follow on the next sailing?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Contacts no other site. Callers run this network on their own model."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "harvestline_reserve",
+    "front_man": "reserve_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#3d5a1f"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "harvestline_reserve",
+        "front_man": "reserve_desk",
+        "aliases": [
+          "harvestline_reserve",
+          "reserve_desk"
+        ],
+        "url": "harvestline_reserve"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "check_release"
+    ]
+  }
+}

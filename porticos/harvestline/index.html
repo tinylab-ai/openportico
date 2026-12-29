@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HarvestLine Food Reserve</title>
+    <style>
+      :root { --ink: #14202b; --muted: #4a5a68; --line: #d7dee4; --bg: #f7f9fa; --accent: #3d5a1f; --warn-bg: #fff4d6; --warn-ink: #5c4200; }
+      @media (prefers-color-scheme: dark) { :root { --ink: #e8eef2; --muted: #a9b6c1; --line: #33414d; --bg: #0f171e; --warn-bg: #3a2e0a; --warn-ink: #ffe3a1; } }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+      main { max-width: 960px; margin: 0 auto; padding: 16px; }
+      header { border-bottom: 4px solid var(--accent); padding: 16px; }
+      header h1 { margin: 0; font-size: 1.6rem; }
+      .scenario { display: inline-block; margin: 8px 0 0; padding: 4px 10px; border-radius: 4px; background: var(--warn-bg); color: var(--warn-ink); font-weight: 600; font-size: 0.95rem; }
+      a { color: var(--accent); }
+      code { font-size: 0.9em; overflow-wrap: anywhere; }
+      footer { max-width: 960px; margin: 32px auto; padding: 16px; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--line); }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>HarvestLine Food Reserve</h1>
+      <p class="scenario">Fictional scenario</p>
+    </header>
+    <main>
+      <p>This site publishes HarvestLine Food Reserve's agent network for relief coordinators. A coordinator's browser loads it and runs it on the coordinator's own model, after the coordinator agrees.</p>
+      <ul>
+        <li>Network: <code>https://op-harvestline.pages.dev/harvestline_reserve</code></li>
+        <li>Manifest: <a href="agent-manifest.json">agent-manifest.json</a></li>
+        <li>Network definition: <a href="harvestline_reserve.network.json">harvestline_reserve.network.json</a></li>
+      </ul>
+      <p>Commitments are approved by a named person on this site. That approval page arrives in a later milestone.</p>
+    </main>
+    <footer>
+      <p>Fictional scenario. All names, places and figures are invented. Built by TinyLab.ai for OpenPortico.</p>
+    </footer>
+  </body>
+</html>

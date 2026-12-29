@@ -1,0 +1,9 @@
+{
+  "name": "@openportico/runtime",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./links": "./src/links.ts",
+    "./gate": "./src/gate.ts"
+  }
+}

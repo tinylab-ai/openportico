@@ -1,0 +1,17 @@
+{
+  "commit_policy": {
+    "owner": "Warehouse manager",
+    "risk_tier": "Medium",
+    "approvals_required": 1,
+    "demo_approvals": true
+  },
+  "approvers": [
+    {
+      "role": "Warehouse manager",
+      "label": "Sione Mafi",
+      "credential_id": "XzMKi39KEKYriMYj9fYJeA",
+      "public_key_spki": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAESDDio4GCbUWrCvo3RXTZLk-cjt5SL-2glEQ7AAxHgN0To1wOd9Enu_C2U9qtQSV-aIwZtQiemfPqMbUMKEpdZA",
+      "alg": -7
+    }
+  ]
+}

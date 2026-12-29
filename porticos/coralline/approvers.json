@@ -1,0 +1,17 @@
+{
+  "commit_policy": {
+    "owner": "Ship's master",
+    "risk_tier": "High",
+    "approvals_required": 1,
+    "demo_approvals": true
+  },
+  "approvers": [
+    {
+      "role": "Ship's master",
+      "label": "Captain Rua Teariki",
+      "credential_id": "g2Jy12YMHnhojkMj6Uf1SA",
+      "public_key_spki": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEhdXhOkXMUh6G46nUBIObS4bGODGZO0jzCAX344oprLQmNwQmnC92xo2Wo9TRqy13PP1P5iQjxnCN5huAyZx35w",
+      "alg": -7
+    }
+  ]
+}

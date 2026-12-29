@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.deploy/
+test-results/
+playwright-report/
+
+# Secrets: never commit keys, env files or model weights
+.env
+.env.*
+*.local
+infra/otari/key.env
+infra/otari/models/
+*.gguf
+*.llamafile
+keys/private/

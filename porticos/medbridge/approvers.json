@@ -1,0 +1,24 @@
+{
+  "commit_policy": {
+    "owner": "Senior pharmacist",
+    "risk_tier": "High",
+    "approvals_required": 2,
+    "demo_approvals": true
+  },
+  "approvers": [
+    {
+      "role": "Senior pharmacist",
+      "label": "Ana Vaipulu",
+      "credential_id": "vXESTztSHVxu9TuyUV-mJw",
+      "public_key_spki": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEw4Oa7hoCl6nGVoqa_2_Cmj-ZQE3A4j2qCu4O1VogtHMKHA6EmwSvuPtii_XJ8zAhB7IBmPfJBbIRhtZHX0lWyg",
+      "alg": -7
+    },
+    {
+      "role": "Second pharmacist",
+      "label": "Losa Fifita",
+      "credential_id": "A-1vXcDs9RrLn9zDVfl7dQ",
+      "public_key_spki": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEmx8fFKiUZq01HhqiH0d_rwW-o9ZkreybxwKHwfmTSoqwMpAmDvpBjEtj8rcOZd4_WM1QzDBNPeSENrFfLJG9ZQ",
+      "alg": -7
+    }
+  ]
+}

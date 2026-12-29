@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "network": "navalu_relief",
+  "partners": {
+    "medbridge": {
+      "name": "MedBridge Relief",
+      "role": "Medical-supply NGO",
+      "purpose": "Ask which medical supply lots can go on consignment NV-031.",
+      "joined_at_start": true
+    },
+    "harvestline": {
+      "name": "HarvestLine Food Reserve",
+      "role": "Regional food reserve",
+      "purpose": "Ask how much food can be released for consignment NV-031, and when.",
+      "joined_at_start": true
+    },
+    "coralline": {
+      "name": "Coral Line Shipping",
+      "role": "Inter-island shipping line",
+      "purpose": "Ask how much cargo space the MV Tiare has for consignment NV-031.",
+      "joined_at_start": false
+    }
+  }
+}

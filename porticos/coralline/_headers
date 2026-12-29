@@ -1,0 +1,35 @@
+# Cloudflare Pages headers. CORS is opened only on the public agent artifacts
+# (CLAUDE.md §2); everything else keeps the browser's same-origin default.
+# Cloudflare Pages adds Access-Control-Allow-Origin: * everywhere by default; the
+# "!" line detaches it, and the blocks below add it back on the public artifacts.
+/*
+  ! Access-Control-Allow-Origin
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'
+
+/agent-manifest.json
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+  Cache-Control: no-cache
+
+/coralline_booking.network.json
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+  Cache-Control: no-cache
+
+/links.json
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+  Cache-Control: no-cache
+
+# The action bridge and approval pages: Navalu frames the bridge, so this folder gets
+# its own policy, framable by Navalu's origin only.
+/bridge/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors https://op-navalu-neo.pages.dev; base-uri 'none'; object-src 'none'
+
+/agent-manifest.sig
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+  Cache-Control: no-cache

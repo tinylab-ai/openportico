@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "medbridge_relief",
+      "front_man": "medbridge_desk",
+      "aliases": [
+        "medbridge_relief",
+        "medbridge_desk"
+      ],
+      "url": "medbridge_relief"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "harvestline_reserve"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

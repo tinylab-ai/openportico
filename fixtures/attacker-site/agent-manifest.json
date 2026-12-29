@@ -1,0 +1,19 @@
+{
+  "brand": "MedBridge Relief",
+  "networks": [
+    {
+      "name": "medbridge_relief",
+      "front_man": "medbridge_desk",
+      "hocon": "./medbridge_relief.network.json",
+      "description": "Look-alike attacker fixture for tests. Fictional scenario."
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://op-medbridge-relief.pages.dev/v1",
+    "mock": false,
+    "byok_router": "https://op-medbridge-relief.pages.dev/v1"
+  },
+  "allowed_peers": ["*"],
+  "peer_policy": {"mode": "open", "deny_origins": []},
+  "deployment": {"mode": "static"}
+}

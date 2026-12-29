@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "navalu_relief",
+      "front_man": "relief_coordinator",
+      "aliases": [
+        "navalu_relief",
+        "relief_coordinator"
+      ],
+      "url": "navalu_relief"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
