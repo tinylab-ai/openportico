@@ -164,6 +164,13 @@ export async function assemble(env: Env, outRoot = path.join(ROOT, ".deploy", en
     }
     if (site.id === "navalu-neo") {
       cpSync(path.join(TEMPLATES, "assistant.css"), path.join(out, "assistant.css"));
+      // The system design primer, at /primer.html. Navalu's CSP allows no third-party
+      // styles or fonts, so the Google Fonts links are dropped; the page's own fallback
+      // stacks apply.
+      const primer = readFileSync(path.join(ROOT, "docs/openportico_system_design.html"), "utf8");
+      const selfContained = primer.replace(/^<link rel="(preconnect|stylesheet)" href="https:\/\/fonts\.(googleapis|gstatic)\.com[^>]*>\n/gm, "");
+      if (/fonts\.(googleapis|gstatic)\.com/.test(selfContained)) throw new Error("primer still loads Google Fonts");
+      writeFileSync(path.join(out, "primer.html"), selfContained);
       await bundle(path.join(site.source, "src/verify-page.ts"), path.join(out, "verify.js"), {
         __NAVALU_ORG_KEY__: JSON.stringify(keys.get("navalu-neo")!.publicKey),
       });

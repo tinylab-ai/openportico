@@ -18,7 +18,8 @@ one.
 - **Live demo:** [op-navalu-neo.pages.dev](https://op-navalu-neo.pages.dev/) (fictional
   scenario). It works without an AI key (a guided replay with scripted model answers;
   everything else runs for real), or on any model with your own key.
-- **System design primer:** [`docs/openportico_system_design.html`](docs/openportico_system_design.html),
+- **System design primer:** [op-navalu-neo.pages.dev/primer.html](https://op-navalu-neo.pages.dev/primer.html)
+  (source: [`docs/openportico_system_design.html`](docs/openportico_system_design.html)),
   written for computer science students; the best way to understand how it works.
 
 > The demo scenario is fictional: Cyclone Kaimana, the Navalu atolls, every organisation,

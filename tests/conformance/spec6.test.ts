@@ -6,7 +6,9 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { deployDir, withoutPageTools, ATTACKER, HARVESTLINE, MEDBRIDGE, NAVALU, ensureAssembled, runNavalu } from "../helpers/navalu-harness.ts";
-import { FAKE_KEY, PARTNER_ANSWER, ROUTER, isMedbridgeAgent } from "../helpers/scripted-model.ts";
+import { DEMO_PLAN, FAKE_KEY, PARTNER_ANSWER, ROUTER, isMedbridgeAgent } from "../helpers/scripted-model.ts";
+import { Mission } from "../../porticos/navalu-neo/src/mission.ts";
+import { PLAN_SCHEMA, type Plan } from "../../packages/planner-schema/src/plan.ts";
 import { ORIGINS, PORTICO_IDS, PORTICOS_DIR, readJson } from "../helpers/repo.ts";
 
 const local = (site: string, file: string) => JSON.parse(readFileSync(deployDir(site, file), "utf8"));
@@ -70,7 +72,28 @@ describe("spec §6 bullet 3: call an internal agent and at least one grounded ca
     assert.ok(systems.some((s) => s.includes("medical liaison")), "medical_liaison ran as an internal agent");
   });
 
-  test("a grounded capability (registered site action) is called", { todo: "M2: MedBridge's find_substitute and lot-rule site actions (CLAUDE.md §3.1)" });
+  test("a grounded capability is called: Navalu's validate_plan site action, and its verdict reaches the model", async () => {
+    // The real validator (CLAUDE.md §3.1), registered as site.ts does. Partner verdicts
+    // are not observed here (partner bridges need frames; the e2e runs them), so the code
+    // refuses the plan's lots: the refusal text must come from the action, not the model.
+    const mission = new Mission({ name: "MV Tiare", sailing: "2027-01-08", next_sailing: "2027-01-22", capacity_tonnes: 14 }, ["medicine", "water", "food"]);
+    const seen: { validate: Plan[]; show: Plan[] } = { validate: [], show: [] };
+    const run = await runNavalu({
+      decision: "allow",
+      fullFlow: true,
+      pageActions: [
+        { name: "validate_plan", description: "Check a cargo plan against Navalu's fixed rules.", effect: "read", inputSchema: PLAN_SCHEMA, execute: (plan: Plan) => (seen.validate.push(plan), mission.validate(plan)) },
+        { name: "show_plan", description: "Show a validated cargo plan.", effect: "write", inputSchema: PLAN_SCHEMA, execute: (plan: Plan) => (seen.show.push(plan), mission.show(plan)) },
+      ],
+    });
+    assert.equal(seen.validate.length, 1, "the planner's tool call ran the registered site action");
+    assert.deepEqual(seen.validate[0].items, DEMO_PLAN.items);
+    const verdict = mission.validate(DEMO_PLAN as Plan);
+    assert.equal(verdict.ok, false);
+    const toolMessages = run.chats.flatMap((c) => c.messages ?? []).filter((m: any) => m.role === "tool").map((m: any) => String(m.content));
+    assert.ok(toolMessages.some((m) => m.includes(verdict.violations[0].message)), "the action's own verdict was returned to the model");
+    assert.equal(mission.plan, null, "show_plan re-checks and refuses a failing plan");
+  });
 });
 
 describe("spec §6 bullet 4: after approval, load an exact named network from a second origin and run it locally", () => {

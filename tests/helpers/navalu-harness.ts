@@ -61,6 +61,12 @@ export interface RunOptions {
   fullFlow?: boolean;
   /** No key: run on the manifest's default router, the guided replay at /api/v1. */
   replay?: boolean;
+  /**
+   * Navalu's page actions, registered as site.ts does after the runtime boots. When set,
+   * Navalu's manifest keeps its "actions" (without the module, which Node cannot import
+   * over HTTP) and its network keeps the website_* tools.
+   */
+  pageActions?: Array<Record<string, unknown> & { name: string; execute: (input: any) => unknown }>;
 }
 
 export interface Run {
@@ -152,10 +158,14 @@ export async function runNavalu(options: RunOptions = {}): Promise<Run> {
     if (url.origin === NAVALU && !(options.replace && url.href in options.replace)) {
       if (url.pathname === "/agent-manifest.json") {
         const manifest = JSON.parse(readFileSync(path.join(folders.get(NAVALU)!, "agent-manifest.json"), "utf8"));
-        delete manifest.actions;
+        if (options.pageActions) delete manifest.actions.module;
+        else delete manifest.actions;
         return landed(Response.json(manifest));
       }
-      if (url.pathname === "/navalu_relief.network.json") return landed(Response.json(withoutPageTools(JSON.parse(readFileSync(path.join(folders.get(NAVALU)!, "navalu_relief.network.json"), "utf8")))));
+      if (url.pathname === "/navalu_relief.network.json") {
+        const network = JSON.parse(readFileSync(path.join(folders.get(NAVALU)!, "navalu_relief.network.json"), "utf8"));
+        return landed(Response.json(options.pageActions ? network : withoutPageTools(network)));
+      }
     }
     // Node has no frames, so partner bridges cannot load here: serve partner manifests
     // without "actions", as agentic-web's linking tests do. The bridge runs in the e2e.
@@ -187,8 +197,10 @@ export async function runNavalu(options: RunOptions = {}): Promise<Run> {
     fetch: web,
   });
 
-  const saved = { fetch: globalThis.fetch };
+  const saved = { fetch: globalThis.fetch, location: Object.getOwnPropertyDescriptor(globalThis, "location") };
   globalThis.fetch = gate.fetch as typeof fetch;
+  // The runtime loads a site's own actions only on that site's origin: Navalu's page.
+  if (options.pageActions) Object.defineProperty(globalThis, "location", { value: new URL(`${NAVALU}/`), configurable: true });
   try {
     // With a key, the router is the one typed in settings (Navalu's Otari), as the duty
     // controller does; without one, the manifest's default router (the replay).
@@ -207,6 +219,10 @@ export async function runNavalu(options: RunOptions = {}): Promise<Run> {
       return decision === "decline" ? "decline" : "allow";
     };
     if (options.slyData) engine.slyData = { ...options.slyData };
+    if (options.pageActions) {
+      await engine.loadTop();
+      for (const definition of options.pageActions) engine.actions.register({ base: engine.top.base, network: engine.top.network.name }, definition);
+    }
     let result: any;
     try {
       result = await engine.runTurn(options.message ?? "Which emergency health kits can go on NV-031?", options.slyData ? { slyData: options.slyData } : undefined);
@@ -227,5 +243,9 @@ export async function runNavalu(options: RunOptions = {}): Promise<Run> {
     };
   } finally {
     globalThis.fetch = saved.fetch;
+    if (options.pageActions) {
+      if (saved.location) Object.defineProperty(globalThis, "location", saved.location);
+      else delete (globalThis as { location?: unknown }).location;
+    }
   }
 }

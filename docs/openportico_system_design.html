@@ -55,7 +55,7 @@ nav.rail { display: none; }
   nav.rail a:hover, nav.rail a:focus-visible { color: var(--fg); }
 }
 main { min-width: 0; }
-article { max-width: 70ch; }
+article { max-width: 44rem; }  /* not ch: the column must stay wide enough for the 640px figures even with fallback fonts */
 header.title { padding-block: 8px 24px; border-bottom: 1px solid var(--line); margin-bottom: 24px; }
 .kicker { font: 600 13px/1.4 var(--display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
 h1 { font: 700 clamp(32px, 5vw, 46px)/1.12 var(--display); margin: 0 0 12px; text-wrap: balance; letter-spacing: -0.01em; }
