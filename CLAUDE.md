@@ -252,7 +252,7 @@ Status as of 2026-12-16 (docs and code checked; hands-on items marked).
 
 1. **Enrol** on each live origin, in Chrome on the 4090 (VNC), at `https://op-<org>.pages.dev/bridge/enroll.html`: MedBridge twice (senior pharmacist, second pharmacist), HarvestLine (warehouse manager), Coral Line (ship's master), Navalu (Mele, duty controller). Each download is an `approver-*.json` file.
 2. `node scripts/import-approvers.ts ~/Downloads/approver-*.json`, then `npm run deploy -- --confirm`. The manifests are re-signed with the approvers.
-3. Open `https://op-navalu-neo.pages.dev`. In AI model settings enter Provider URL `http://127.0.0.1:8042/api/v1` and the mission key (without them the page runs the guided replay), allow Chrome's local-network prompt, click **New chat**, then record. Use the enrolled approvers on each gate (the persona switch defaults to them once enrolled).
+3. Open `https://op-navalu-neo.pages.dev`. In AI model settings enter Provider URL `http://127.0.0.1:8042/api/v1` and the mission key (without them the page runs the guided replay), allow Chrome's local-network prompt, click **New chat**, then record. Use the enrolled approvers on each gate: pick "Enrolled approver" (since 2027-01-01 the switch preselects "Demo - simulated approver", so judges can approve on any device).
 4. **Beats:**
    - Type the prompt and click "Allow for this session" on the MedBridge, then HarvestLine cards.
    - The plan appears in Mission NV-031 → Cargo plan.

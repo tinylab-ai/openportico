@@ -12,6 +12,8 @@ const NAVALU: string = ORIGINS.porticos["navalu-neo"][ENV];
 
 async function approveSimulated(popup: Page, times: number) {
   await expect(popup.locator("#gate-persona")).toBeVisible({ timeout: 15_000 });
+  // A judge who just clicks Approve must get the demo approver, never an enrolled passkey prompt.
+  await expect(popup.locator("input[name=persona][value=simulated]")).toBeChecked();
   await popup.locator("input[name=persona][value=simulated]").check();
   for (let i = 0; i < times; i++) {
     await popup.locator("#gate-approve").click();

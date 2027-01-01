@@ -96,7 +96,9 @@ function personaSwitch(manifest: Manifest) {
     ["demo-passkey", "Demo approver: create a passkey now", "For judges and visitors. A real passkey, made on this page; you are not one of this organisation's people.", passkeys],
     ["simulated", "Demo - simulated approver", "No passkey: a key made in this browser signs. No person is verified.", true],
   ];
-  const selected: Persona = enrolled ? "enrolled" : passkeys ? "demo-passkey" : "simulated";
+  // Visitors and judges are not this organisation's people, so the demo approver that
+  // works on any device is preselected. An enrolled approver picks "Enrolled approver".
+  const selected: Persona = "simulated";
   box.replaceChildren(el("legend", "Approve as"));
   for (const [value, title, note, enabled] of options) {
     const label = el("label", undefined, "gate-persona-option");

@@ -42,6 +42,9 @@ function passkeysFor(context: BrowserContext) {
 async function approveIn(popup: Page, times: number) {
   await expect(popup.locator("#gate-actions")).toBeVisible({ timeout: 15_000 });
   await expect.poll(() => (popup as any).__passkeysReady === true, { timeout: 10_000 }).toBe(true);
+  // The switch preselects the simulated demo approver; these are the enrolled people.
+  const enrolled = popup.locator("input[name=persona][value=enrolled]");
+  if (await enrolled.count()) await enrolled.check();
   for (let i = 0; i < times; i++) {
     await popup.locator("#gate-approve").click();
     const expected = i < times - 1 ? `${i + 1} of ${times} approvals signed` : /Approved and signed|Booked once/;
