@@ -47,7 +47,7 @@ export const DEMO_PLAN = {
 export const PARTNER_ANSWER = "MedBridge Relief: a lot check is still needed before any lot can be released.";
 
 /** The replay follows the NV-031 scenario; anything else gets this guide. */
-export const GUIDE = "Guided replay: scripted answers, no AI model. Ask me to plan consignment NV-031 to see the whole flow, or enter an Otari key (or another provider's) in AI model settings to run the real agents.";
+export const GUIDE = "I am the relief coordinator of Navalu's National Emergency Office (a fictional scenario). After a cyclone, I plan one shipment with three independent partners: MedBridge Relief (medicines), HarvestLine Food Reserve (food and water) and Coral Line Shipping (the ship). Their agents check and propose on their own sites; nothing is committed until a named person approves on their own organisation's page with a passkey, and the mission ends in a signed record anyone can verify. Ask me to plan consignment NV-031 to see the whole flow.\n\nGuided replay: scripted answers, no AI model. Enter an Otari key (or another provider's) in AI model settings to run the real agents.";
 
 const SCENARIO = /nv-?031|consignment|plan|relief|medic|kit|food|water|rice|cargo|ship|tiare|partner|medbridge|harvestline|coral/i;
 

@@ -27,8 +27,8 @@ one.
 
 ## The demo in one paragraph
 
-Three days after Cyclone Kaimana, one ship, the MV Tiare, sails for Navalu's northern
-atolls with 14 t of space. Medicines, food and the ship belong to four organisations. The
+Three days after Cyclone Kaimana, the only ship to Navalu's northern atolls, the MV Tiare,
+sails in nine days with 14 t of space. Medicines, food and the ship belong to four organisations. The
 duty controller asks the coordinator to plan the consignment. With her consent it loads
 MedBridge's and HarvestLine's agents. MedBridge's own rules refuse a lot that expires too
 soon, and the agents propose a substitute. Medicines go first, and 4 t of food moves to the
@@ -57,8 +57,8 @@ record is sealed, the verifier passes it, and a tampered copy fails.
 2. **The agency publishes its portico** on its own site and replies with its URL and its
    key fingerprint. Its private key never leaves the agency.
 3. **The host nation checks the fingerprint over a channel it already had**: a known phone
-   number, an existing agreement, a regional coordination contact. Best done in peacetime,
-   before the season.
+   number, an existing agreement, a regional coordination contact. With that channel in
+   place, it takes minutes, so a new partner can be added in the first hours of a response.
 4. **The host nation adds the agency to its registry and signs it.**
 5. **The coordinator loads the agency** only when all four checks pass, and only after the
    duty controller agrees.

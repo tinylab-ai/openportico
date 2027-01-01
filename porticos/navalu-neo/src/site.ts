@@ -56,6 +56,13 @@ const everApproved = new Set<string>();
 const manifests: Record<string, SignedFile> = {};
 
 const mission = new Mission(SHIP, ["medicine", "water", "food"]);
+// site-actions.js registers validate_plan and show_plan against this mission when the
+// runtime boots, so the published action module is the one that declares them.
+(globalThis as any).openporticoNavalu = {
+  planSchema: PLAN_SCHEMA,
+  validate: (plan: Plan) => mission.validate(plan),
+  show: (plan: Plan) => mission.show(plan),
+};
 /** The booted engine, once the runtime has loaded; its userRouter is the router in use. */
 let engineRef: any = null;
 
@@ -334,21 +341,6 @@ export async function start() {
       }
       return receipts;
     };
-
-    booted.actions.register({
-      name: "validate_plan",
-      description: "Check a cargo plan for consignment NV-031 against Navalu's fixed rules: capacity of the MV Tiare (14 t), priority (medicine, then water, then food), every lot approved by its owner in this mission, donor conditions met. Returns ok or the violations to fix. At most 3 rounds. Changes nothing.",
-      effect: "read",
-      inputSchema: PLAN_SCHEMA,
-      execute: (plan: Plan) => mission.validate(plan),
-    });
-    booted.actions.register({
-      name: "show_plan",
-      description: "Show a validated cargo plan on Navalu's page for the duty controller and the approvals. Call it once validate_plan returns ok. It re-checks the plan and refuses one that fails.",
-      effect: "write",
-      inputSchema: PLAN_SCHEMA,
-      execute: (plan: Plan) => mission.show(plan),
-    });
 
     const slyDataSent = () => {
       const keys = new Set<string>();

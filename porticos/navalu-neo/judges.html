@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Try OpenPortico</title>
+    <link rel="stylesheet" href="bridge/gate.css">
+    <style>
+      main { display: grid; gap: 8px; }
+      h2 { margin: 20px 0 4px; font-size: 1.15rem; }
+      ol, ul { margin: 0; padding-left: 1.4rem; display: grid; gap: 8px; }
+      a { color: var(--accent); }
+      code { overflow-wrap: anywhere; font-size: 0.9em; }
+      .note { color: var(--muted); font-size: 0.9rem; }
+      li .note { display: block; margin-top: 4px; }
+      .start { display: inline-block; margin: 8px 0; padding: 12px 20px; border-radius: 8px; background: var(--accent); color: var(--card); font-weight: 700; text-decoration: none; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <p class="scenario">Fictional scenario</p>
+      <h1>Try OpenPortico in five minutes</h1>
+      <p class="sub">No key, no sign-up. Agents propose. People decide.</p>
+    </header>
+    <main>
+      <p>Without a key, the site runs a <strong>guided replay</strong>: only the model's words are scripted, and the page says so. Everything else runs for real in your browser: the published agent networks, consent, the identity checks, the partners' own rules on their own sites, the approvals and the signed record. With an Otari key (or another provider's) in AI model settings, the same flow runs on a real model.</p>
+      <p><a class="start" href="/">Open Navalu's coordination page</a></p>
+
+      <h2>The walkthrough</h2>
+      <ol>
+        <li>Type <strong>Plan consignment NV-031.</strong> and send. When asked, click <strong>Allow for this session</strong> for MedBridge, then for HarvestLine. Each card names the organisation, its site, the purpose and the exact request.</li>
+        <li>In <strong>Cargo plan</strong>: MedBridge's own rules refuse lot MB-2207 (shelf life) and the agents propose substitute MB-2241. The plan fills 14.0 t of 14 t on the MV Tiare, medicines first, with 4 t of rice on the next sailing, and passes four fixed checks.</li>
+        <li>In <strong>Mission partners</strong>, add <code>https://op-coralline.pages.dev</code>: it is checked against Navalu's signed registry and joins. Then add the look-alike <code>https://op-medbridge-relief.pages.dev</code>: it is blocked with <strong>UNVERIFIED_ORIGIN</strong>, and nothing is fetched from it.</li>
+        <li>In <strong>Approvals</strong>, click <strong>Send for approval</strong> for MedBridge. Its own approval page opens on its own site. Choose a demo approver and approve twice (medicines need two people), then do the same for HarvestLine.
+          <span class="note">"Demo approver: create a passkey now" makes a real passkey on your device; "Demo - simulated approver" needs no passkey. Both are labelled DEMO in the record.</span></li>
+        <li>For Coral Line, tick <strong>Simulate satellite link drop</strong>, click <strong>Book</strong> and approve. The status is <strong>UNKNOWN</strong> and the retry is blocked. Untick it and click <strong>Check status</strong>: exactly one booking is confirmed.</li>
+        <li>Click <strong>Approve as duty controller</strong> and approve: Mele has the final say. The signed record appears.</li>
+        <li>Click <strong>Open verifier</strong>: the record is <strong>VERIFIED</strong> offline. Click <strong>Try a tampered copy</strong>: it <strong>FAILS</strong>.</li>
+      </ol>
+
+      <h2>Look closer</h2>
+      <ul>
+        <li><a href="/verify.html">Record verifier</a>: checks any OpenPortico governance record offline, with nothing sent anywhere.</li>
+        <li><a href="/primer.html">System design primer</a>: how the porticos, the registry, the approvals and the record fit together.</li>
+        <li>Agent files: <a href="/agent-manifest.json">manifest</a>, <a href="/navalu_relief.network.json">network</a>, <a href="/links.json">links</a>, <a href="/site-actions.js">site actions</a>; a partner's network: <a href="https://op-medbridge.pages.dev/medbridge_relief.network.json">MedBridge</a>.</li>
+        <li><a href="https://github.com/tinylab-ai/openportico">Source code on GitHub</a> (Apache-2.0), with the tests, including a hijacked-partner test run on every build.</li>
+      </ul>
+
+      <p class="note">All names, places and figures are invented. Built by TinyLab.ai for OpenPortico.</p>
+    </main>
+  </body>
+</html>
