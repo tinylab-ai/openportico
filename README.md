@@ -18,6 +18,8 @@ one.
 - **Live demo:** [op-navalu-neo.pages.dev](https://op-navalu-neo.pages.dev/) (fictional
   scenario). It works without an AI key (a guided replay with scripted model answers;
   everything else runs for real), or on any model with your own key.
+- **Five-minute walkthrough:** [op-navalu-neo.pages.dev/judges](https://op-navalu-neo.pages.dev/judges)
+- **Demo video (1:59, captioned):** [youtu.be/N5vME4AU2sI](https://youtu.be/N5vME4AU2sI)
 - **System design primer:** [op-navalu-neo.pages.dev/primer.html](https://op-navalu-neo.pages.dev/primer.html)
   (source: [`docs/openportico_system_design.html`](docs/openportico_system_design.html)),
   written for computer science students; the best way to understand how it works.
