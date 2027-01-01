@@ -3,7 +3,7 @@
 // NV-031 script, and say plainly that it is not an AI model.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { GUIDE, handle } from "../../packages/demo-router/src/replay.ts";
+import { GUIDE, handle, replyText } from "../../packages/demo-router/src/replay.ts";
 
 const BASE = "https://op-navalu-neo.pages.dev/api/v1";
 
@@ -49,4 +49,11 @@ test("non-streamed requests get one completion with the tool call", async () => 
 test("bad requests get clear errors", async () => {
   assert.equal((await handle(new Request(`${BASE}/chat/completions`, { method: "POST", body: "{" }), 0)).status, 400);
   assert.equal((await handle(new Request(`${BASE}/embeddings`, { method: "POST", body: "{}" }), 0)).status, 404);
+});
+
+test("the coordinator's summary shows a sub-agent's words, not its JSON envelope", () => {
+  const wrapped = JSON.stringify({ cruse: 1, text: "Plan shown: 14.0 t on MV Tiare.", presentation: null, source: { agent: "cargo_planner" } });
+  assert.equal(replyText(wrapped), "Plan shown: 14.0 t on MV Tiare.");
+  assert.equal(replyText("Plain words."), "Plain words.");
+  assert.equal(replyText('{"other":1}'), '{"other":1}');
 });

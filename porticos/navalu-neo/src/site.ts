@@ -185,6 +185,32 @@ async function loadText(name: string, base = SITE_BASE): Promise<string> {
   return response.text();
 }
 
+/** A partner's public files could not be read: a network fault, not an identity failure. */
+class Unreachable extends Error {}
+
+/**
+ * Reads a partner's public, read-only file, retrying twice on a network error or a
+ * server error. Only reads are retried; a write is never repeated (spec §3.1).
+ */
+async function loadPartnerFile(name: string, base: string): Promise<string> {
+  let last = "";
+  for (const wait of [0, 400, 1200]) {
+    if (wait) await new Promise((resolve) => setTimeout(resolve, wait));
+    let response: Response;
+    try {
+      response = await fetch(new URL(name, base), { cache: "no-store" });
+    } catch (error) {
+      if (!(error instanceof TypeError)) throw error; // A gate refusal is final.
+      last = error.message;
+      continue;
+    }
+    if (response.ok) return response.text();
+    if (response.status < 500) throw new Error(`${name}: HTTP ${response.status}`);
+    last = `HTTP ${response.status}`;
+  }
+  throw new Unreachable(`${new URL(base).origin} could not be reached (${last}). Nothing was loaded from it; check the connection and try again.`);
+}
+
 export async function start() {
   const status = document.querySelector("#assistant-status");
   try {
@@ -241,7 +267,7 @@ export async function start() {
       if (!entry) throw new TrustError("NOT_IN_REGISTRY", `${origin} is not in Navalu's signed registry.`);
       if (manifests[origin]) return (await verifyManifest(entry, manifests[origin].bytes, manifests[origin].signature)).fingerprint;
       everApproved.add(origin);
-      const [bytes, signature] = await Promise.all([loadText("agent-manifest.json", `${origin}/`), loadText("agent-manifest.sig", `${origin}/`)]);
+      const [bytes, signature] = await Promise.all([loadPartnerFile("agent-manifest.json", `${origin}/`), loadPartnerFile("agent-manifest.sig", `${origin}/`)]);
       const verified = await verifyManifest(entry, bytes, signature);
       manifests[origin] = { bytes, signature };
       const partner = mission.partners.get(origin);
@@ -267,6 +293,10 @@ export async function start() {
       try {
         await verifyPartner(partner.origin);
       } catch (error) {
+        if (error instanceof Unreachable) {
+          banner("info", `${partner.name} could not be reached.`, error.message);
+          return "decline";
+        }
         showBlocked({ code: "UNVERIFIED_ORIGIN", origin: partner.origin, url: partner.origin });
         banner("blocked", "UNVERIFIED_ORIGIN", `${partner.origin}: ${(error as Error).message} Nothing beyond its manifest was loaded.`);
         return "decline";
@@ -306,6 +336,10 @@ export async function start() {
       } catch (error) {
         member.status = "available";
         steps.push([(error as Error).message, false]);
+        if (error instanceof Unreachable) {
+          mission.changed();
+          return { ok: false, steps, message: `${member.name} could not be reached. Nothing was loaded; try again.` };
+        }
         showBlocked({ code: "UNVERIFIED_ORIGIN", origin, url: origin });
         return { ok: false, steps, message: `UNVERIFIED_ORIGIN: ${origin} is blocked.` };
       }

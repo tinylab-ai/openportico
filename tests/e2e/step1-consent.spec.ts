@@ -141,3 +141,36 @@ test("beat 4: Coral Line joins after four checks; the look-alike is refused befo
   await expect(page.locator(".op-blocked")).toContainText(new URL(ATTACKER).host);
   expect(requests.to(ATTACKER)).toHaveLength(0);
 });
+
+test("a dropped request to a partner is retried once it is back, and the partner is never marked blocked", async ({ page }) => {
+  const harvestline: string = ORIGINS.porticos.harvestline[ENV];
+  let dropped = 0;
+  await page.route(`${harvestline}/agent-manifest.json`, (route) => (dropped++ === 0 ? route.abort("internetdisconnected") : route.continue()));
+  await open(page);
+  await ask(page, "Plan consignment NV-031.");
+  await allowAllUntilPlan(page);
+  expect(dropped).toBeGreaterThan(1);
+  await expect(page.locator(".op-cap")).toHaveText("14.0 t of 14 t on MV Tiare");
+  await expect(page.locator("#op-banner")).not.toContainText("UNVERIFIED_ORIGIN");
+});
+
+test("a partner that cannot be reached gets a plain notice, not UNVERIFIED_ORIGIN, and nothing loads", async ({ page }) => {
+  const coralline: string = ORIGINS.porticos.coralline[ENV];
+  await page.route(`${coralline}/agent-manifest.json`, (route) => route.abort("internetdisconnected"));
+  await open(page);
+  await page.fill("#op-add-url", coralline);
+  await page.click(".op-add button");
+  await expect(page.getByText("Coral Line Shipping could not be reached.")).toBeVisible({ timeout: 15_000 });
+  await expect(page.locator("#op-banner")).not.toContainText("UNVERIFIED_ORIGIN");
+  await expect(page.locator(".op-card", { hasText: "Coral Line" })).not.toContainText("UNVERIFIED_ORIGIN");
+});
+
+test("a partner cut off during planning gets the plain notice, and nothing is sent to it", async ({ page }) => {
+  await page.route(`${MEDBRIDGE}/agent-manifest.json`, (route) => route.abort("internetdisconnected"));
+  const { requests } = await open(page);
+  await ask(page, "Plan consignment NV-031.");
+  await page.locator(".op-consent button[data-d=allow]").first().click({ timeout: 15_000 });
+  await expect(page.locator("#op-banner")).toContainText("MedBridge Relief could not be reached.", { timeout: 15_000 });
+  await expect(page.locator("#op-banner")).not.toContainText("UNVERIFIED_ORIGIN");
+  expect(requests.to(MEDBRIDGE).filter((r) => !r.url().endsWith("/agent-manifest.json") && !r.url().endsWith("/agent-manifest.sig"))).toEqual([]);
+});

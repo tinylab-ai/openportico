@@ -61,6 +61,18 @@ function called(messages: any[]): string[] {
   return messages.flatMap((m) => (m.tool_calls ?? []).map((c: any) => c.function?.name));
 }
 
+/** A sub-agent's reply can arrive wrapped ({"text": ..., "source": ...}); show only its words. */
+export function replyText(content: unknown): string {
+  const raw = String(content ?? "");
+  try {
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed.text === "string") return parsed.text;
+  } catch {
+    // Plain text already.
+  }
+  return raw;
+}
+
 function toolResults(messages: any[]): string {
   return messages.filter((m) => m.role === "tool").map((m) => String(m.content)).join("\n");
 }
@@ -107,7 +119,7 @@ export function script(body: any): string {
   }
   if (tools.includes("harvestline") && !done.includes("harvestline")) return toolReply("harvestline", { request: "Can you release 3.4 t of water and 14 t of rice for Navalu?" });
 
-  if (last?.role === "tool") return textReply(`Summary for the duty controller: ${String(last.content).slice(0, 1200)}`);
+  if (last?.role === "tool") return textReply(`Summary for the duty controller: ${replyText(last.content).slice(0, 1200)}`);
   if (tools.includes("medical_liaison") && !done.length && !SCENARIO.test(lastUserText(messages))) return textReply(GUIDE);
   if (tools.includes("medical_liaison")) return toolReply("medical_liaison", { request: "Which emergency health kit lots can go on NV-031?" });
   if (tools.includes("medbridge")) return toolReply("medbridge", { request: "Which emergency health kit lots can go on consignment NV-031?" });
